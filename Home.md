@@ -1,10 +1,8 @@
-Welcome to the shockpot wiki!
-
 If adding Shockpot to an existing version of MHN you will need to follow some of the steps outlined here: 
 
-When deploying this new code make sure the new channel name (e.g. shockpot.events) is appended to the channel variable in mnemosyne's config file /opt/mnemosyne/mnemosyne.cfg. If this is not done mnemosyne will not even see these new events.
+When deploying this new code make sure the new channel name (e.g. shockpot.events) is appended to the channel variable in mnemosyne's config file `/opt/mnemosyne/mnemosyne.cfg`. If this is not done mnemosyne will not even see these new events.
 
-When deploying this new code, make sure to update the /opt/mhn/server/config.py with the mapping of the honeypot to the channels it is allowed to publish to. Example:
+When deploying this new code, make sure to update the `/opt/mhn/server/config.py` with the mapping of the honeypot to the channels it is allowed to publish to. Example:
 
 ```
 HONEYPOT_CHANNELS = {
@@ -35,14 +33,14 @@ MongoDB shell version: 2.6.2
 connecting to: hpfeeds
 ```
 
-Append the new honeypot channel name to mnemosyne's "subscribe" field.
+Append the new honeypot's channel name to mnemosyne's "subscribe" field.
 
 ```
 > db.auth_key.update({"identifier": "mnemosyne"}, {"$push": {"subscribe": "shockpot.events"} })
 WriteResult({ "nMatched" : 1, "nUpserted" : 0, "nModified" : 1 })
 ```
 
-Append the new honeypot channel name to geoloc's "subscribe" field.
+Append the new honeypot's channel name to geoloc's "subscribe" field.
 
 ```
 > db.auth_key.update({"identifier": "geoloc"}, {"$push":{ "subscribe": "shockpot.events" }})
