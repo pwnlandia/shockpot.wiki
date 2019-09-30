@@ -47,4 +47,4 @@ Append the new honeypot's channel name to geoloc's "subscribe" field.
 WriteResult({ "nMatched" : 1, "nUpserted" : 0, "nModified" : 1 })
 ```
 
-See https://github.com/threatstream/mhn/wiki/Howto:-Add-Support-for-New-Sensors-to-the-MHN for more info on adding new sensors to MHN.
+See https://github.com/Pwnlandia/mhn/wiki/Howto:-Add-Support-for-New-Sensors-to-the-MHN for more info on adding new sensors to MHN.
